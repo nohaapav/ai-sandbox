@@ -16,6 +16,9 @@ services:
       - ${PROJECT_DIR}/web:/workspace/web
       - ${PROJECT_DIR}/evm:/workspace/evm
 
+      # Extra data
+      - ~/pavoln.photo:/home/agent/pavoln.photo:ro
+
       # Persistent agent state
       - ./state/codex:/home/agent/.codex
       - ./state/claude:/home/agent/.claude
@@ -40,8 +43,9 @@ services:
     security_opt:
       - no-new-privileges:true
 
-    mem_limit: 8g
-    cpus: 4
+    mem_limit: 14g
+    memswap_limit: 16g 
+    cpus: 8
     pids_limit: 4096
 
     init: true
@@ -61,12 +65,15 @@ services:
     user: agent
 
     volumes:
-      # Same writable workspace
+      # Shared workspace
       - ${PROJECT_DIR}/gc:/workspace/gc
       - ${PROJECT_DIR}/web:/workspace/web
       - ${PROJECT_DIR}/evm:/workspace/evm
 
-      # Same installed Node.js, Foundry, Rust, mise, etc.
+      # Extra data
+      - ~/pavoln.photo:/home/agent/pavoln.photo:ro
+
+      # Same toolkit
       - agent-home:/home/agent
 
     # Hide vscode & agents
@@ -80,8 +87,9 @@ services:
     security_opt:
       - no-new-privileges:true
 
-    mem_limit: 8g
-    cpus: 4
+    mem_limit: 14g
+    memswap_limit: 16g 
+    cpus: 8
     pids_limit: 4096
 
     init: true
